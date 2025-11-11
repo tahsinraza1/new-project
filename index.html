@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Navbar with Toggle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <div class="container-main-fluid">
+
+    <!-- Navbar -->
+    <nav class="bg-red-500 shadow-md top-0 left-0 z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+
+          <!-- Logo -->
+          <div class="flex-shrink-0">
+            <a href="#" class="text-2xl font-bold text-white">My Logo</a>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="#" class="text-white hover:text-gray-200">Home</a>
+            <a href="#" class="text-white hover:text-gray-200">About</a>
+            <a href="#" class="text-white hover:text-gray-200">News</a>
+
+            <!-- Dropdown -->
+            <div class="relative group">
+              <button class="text-white hover:text-gray-200 inline-flex items-center">
+                Services
+                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+              <div class="absolute hidden group-hover:block bg-white shadow-lg rounded-lg mt-2 w-40">
+                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Web Design</a>
+                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">App Development</a>
+                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Data Analytics</a>
+              </div>
+            </div>
+
+            <a href="#" class="text-white hover:text-gray-200">Contact</a>
+
+            <!-- Login Button -->
+            <a href="loginform.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+              Login
+            </a>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden">
+            <button id="menu-btn" class="text-white focus:outline-none">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
+                  viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu (Hidden by default) -->
+      <div id="mobile-menu" class="hidden bg-red-500 md:hidden">
+        <a href="#" class="block px-4 py-2 text-white hover:bg-red-600">Home</a>
+        <a href="#" class="block px-4 py-2 text-white hover:bg-red-600">About</a>
+        <a href="#" class="block px-4 py-2 text-white hover:bg-red-600">News</a>
+
+        <!-- Mobile Dropdown -->
+        <div class="border-t border-red-400">
+          <button id="dropdown-btn" class="w-full text-left px-4 py-2 text-white flex justify-between items-center hover:bg-red-600">
+            Services
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="dropdown-menu" class="hidden bg-red-600">
+            <a href="#" class="block px-6 py-2 text-white hover:bg-red-700">Web Design</a>
+            <a href="#" class="block px-6 py-2 text-white hover:bg-red-700">App Development</a>
+            <a href="#" class="block px-6 py-2 text-white hover:bg-red-700">Data Analytics</a>
+          </div>
+        </div>
+
+        <a href="#" class="block px-4 py-2 text-white hover:bg-red-600">Contact</a>
+        <a href="loginform.html" class="block px-4 py-2 text-white hover:bg-red-600">Login</a>
+      </div>
+    </nav>
+
+    <!-- Card -->
+    <div class="max-w-sm bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300 m-5 p-5">
+      <img class="w-full h-48 object-cover" src="images/1.jpg" alt="Card Image">
+
+      <div class="p-5">
+        <h2 class="text-2xl font-bold text-gray-800 mb-2">Web Designer</h2>
+        <p class="text-gray-600 mb-4">
+          Explore the site for more details...
+        </p>
+
+        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+          Read More
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 text-white py-10 mt-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <h2 class="text-xl font-semibold mb-4">About Us</h2>
+            <p class="text-gray-100 text-sm leading-relaxed">
+              We create modern, responsive web designs and digital experiences that make your brand stand out online.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-semibold mb-4">Quick Links</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:underline hover:text-gray-200">Home</a></li>
+              <li><a href="#" class="hover:underline hover:text-gray-200">About</a></li>
+              <li><a href="#" class="hover:underline hover:text-gray-200">Services</a></li>
+              <li><a href="#" class="hover:underline hover:text-gray-200">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-semibold mb-4">Follow Us</h2>
+            <div class="flex space-x-5 text-2xl">
+              <a href="#" class="hover:text-gray-200 transition">🌐</a>
+              <a href="#" class="hover:text-gray-200 transition">🐦</a>
+              <a href="#" class="hover:text-gray-200 transition">📸</a>
+              <a href="#" class="hover:text-gray-200 transition">💼</a>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-6 border-gray-300 opacity-30">
+        <p class="text-center text-sm text-gray-100">
+          © 2025 MyWebsite. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JS for Mobile Toggle -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const dropdownBtn = document.getElementById('dropdown-btn');
+    const dropdownMenu = document.getElementById('dropdown-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    dropdownBtn.addEventListener('click', () => {
+      dropdownMenu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>
